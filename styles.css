@@ -1,0 +1,57 @@
+/* Variables & theme */
+:root{
+  --bg1: linear-gradient(135deg,#7b2ff7 0%, #1fd1f9 100%);
+  --glass: rgba(255,255,255,0.06);
+  --card-bg: rgba(255,255,255,0.06);
+  --text: #eef2ff;
+  --muted: rgba(255,255,255,0.7);
+  --accent: #7b2ff7;
+  --radius: 14px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;font-family:'Poppins',system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;}
+body{background:var(--bg1);margin:0;color:var(--text);-webkit-font-smoothing:antialiased;display:flex;align-items:center;justify-content:center;padding:32px;}
+
+.app{width:100%;max-width:1000px;background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));border-radius:var(--radius);box-shadow:0 10px 30px rgba(10,10,20,0.25);overflow:hidden;border:1px solid rgba(255,255,255,0.06)}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid rgba(255,255,255,0.03);}
+.brand h1{margin:0;font-size:18px;letter-spacing:0.2px}
+.brand .tag{margin:2px 0 0;font-size:12px;color:var(--muted)}
+
+.controls{display:flex;align-items:center;gap:10px}
+.btn{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600}
+.btn.primary{background:linear-gradient(90deg,var(--accent),#1fd1f9);border:none;color:white;box-shadow:0 6px 18px rgba(123,47,247,0.18)}
+.btn:hover{transform:translateY(-2px);transition:all .15s}
+.save-group{display:flex;gap:8px}
+
+.editor-wrap{padding:18px}
+#toolbar{background:transparent;border:1px solid rgba(255,255,255,0.03);padding:10px;border-radius:10px;margin-bottom:12px}
+.editor{min-height:420px;background:rgba(255,255,255,0.02);border-radius:12px;padding:20px;color:var(--text);line-height:1.6;font-size:16px;}
+.ql-editor{min-height:360px;color:var(--text)}
+
+.statusbar{display:flex;justify-content:space-between;padding:12px 18px;border-top:1px solid rgba(255,255,255,0.03);font-size:13px;color:var(--muted)}
+
+/* small controls */
+.switch{position:relative;display:inline-block;width:44px;height:26px}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,0.08);border-radius:34px}
+.slider:before{position:absolute;content:"";height:18px;width:18px;left:4px;top:4px;background:white;border-radius:50%;transition:.2s}
+.switch input:checked + .slider{background:var(--accent)}
+.switch input:checked + .slider:before{transform:translateX(18px)}
+
+/* Dark mode tweaks */
+body.dark{background:linear-gradient(135deg,#0f0c29,#24243e)}
+body.dark .app{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));}
+
+/* responsiveness */
+@media (max-width:720px){
+  .controls{flex-wrap:wrap}
+  .editor{min-height:360px}
+}
+
+/* Small flourish */
+.brand h1::after{content:"";display:inline-block;height:8px;width:8px;margin-left:10px;background:var(--accent);border-radius:2px;vertical-align:middle}
+
+/* make selection look vivid */
+.ql-editor ::selection{background:rgba(123,47,247,0.25)}

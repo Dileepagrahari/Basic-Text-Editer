@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nexus — Beautiful Text Editor</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Quill -->
+  <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1> Nexus</h1>
+        <p class="tag">Simple • Elegant • Fast</p>
+      </div>
+
+      <div class="controls">
+        <button id="newBtn" class="btn">New</button>
+        <label class="btn" for="fileInput">Open</label>
+        <input id="fileInput" type="file" accept=".html,.htm,.txt" style="display:none">
+        <div class="save-group">
+          <button id="saveHtmlBtn" class="btn primary">Save HTML</button>
+          <button id="saveTxtBtn" class="btn">Save TXT</button>
+        </div>
+        <div class="theme"> 
+          <label class="switch">
+            <input id="themeToggle" type="checkbox">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <input id="accentPicker" type="color" title="Accent color" value="#7b2ff7">
+      </div>
+    </header>
+
+    <main class="editor-wrap">
+      <!-- Quill toolbar -->
+      <div id="toolbar">
+        <span class="ql-formats">
+          <select class="ql-font"></select>
+          <select class="ql-size"></select>
+        </span>
+        <span class="ql-formats">
+          <button class="ql-bold"></button>
+          <button class="ql-italic"></button>
+          <button class="ql-underline"></button>
+          <button class="ql-strike"></button>
+        </span>
+        <span class="ql-formats">
+          <button class="ql-list" value="ordered"></button>
+          <button class="ql-list" value="bullet"></button>
+          <button class="ql-blockquote"></button>
+          <button class="ql-code-block"></button>
+        </span>
+        <span class="ql-formats">
+          <button class="ql-align" value=""></button>
+          <button class="ql-align" value="center"></button>
+          <button class="ql-align" value="right"></button>
+          <button class="ql-align" value="justify"></button>
+        </span>
+        <span class="ql-formats">
+          <select class="ql-color"></select>
+          <select class="ql-background"></select>
+        </span>
+      </div>
+
+      <div id="editor" class="editor" contenteditable="true"></div>
+    </main>
+
+    <footer class="statusbar">
+      <div id="wordCount">0 words • 0 chars</div>
+      <div class="hint">Tip: <b>Ctrl/Cmd + S</b> to save • <b>Ctrl/Cmd + N</b> new • <b>Ctrl/Cmd + O</b> open</div>
+    </footer>
+  </div>
+
+  <!-- Quill -->
+  <script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
